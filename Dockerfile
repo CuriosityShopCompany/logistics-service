@@ -11,8 +11,12 @@ RUN CGO_ENABLED=0 GOOS=linux \
     go build -trimpath \
     -o /bin/server ./cmd/server
 
+FROM golang:1.27.5-alpine AS dev
+WORKDIR /app
+RUN go install github.com/air-verse/air@v1.69.0
+CMD ["air", "-c", ".air.toml"]
 
-FROM alpine:3.23
+FROM alpine:3.23 AS production
 RUN apk add --no-cache ca-certificates \
     && addgroup -S app \
     && adduser -S app -G app

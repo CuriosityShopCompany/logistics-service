@@ -22,7 +22,7 @@ func New() *Router {
 }
 
 func (router *Router) Serve() {
-	log.Fatal(http.ListenAndServe(":8000", router.r))
+	log.Fatal(http.ListenAndServe(":8080", router.r))
 }
 
 func (router *Router) GetHealth(w http.ResponseWriter, r *http.Request) {
